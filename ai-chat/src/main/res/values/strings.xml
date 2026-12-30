@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">ai-chat</string>
+    <string name="ask_gemini">Ask Gemini</string>
+    <string name="send">Send</string>
+    <string name="thinking">Thinking</string>
+    <string name="error">Error: %1$s</string>
+    <string name="tokens">(%1$d tokens) %2$s</string>
+</resources>

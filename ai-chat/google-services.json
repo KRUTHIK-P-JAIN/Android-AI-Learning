@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1057787904460",
+    "project_id": "android-ai-learning",
+    "storage_bucket": "android-ai-learning.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1057787904460:android:8b2651bf995bb134931d69",
+        "android_client_info": {
+          "package_name": "com.example.ai_chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBw8qoPoVrikME3-7RttnIgu_0ch2drD_k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

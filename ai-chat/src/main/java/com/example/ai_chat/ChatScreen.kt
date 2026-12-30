@@ -14,16 +14,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 @Composable
 fun ChatScreen(vm: ChatViewModel) {
     val uiState by vm.uiState.collectAsState()
-    var prompt by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -34,36 +30,60 @@ fun ChatScreen(vm: ChatViewModel) {
         verticalArrangement = Arrangement.spacedBy(dp12)
     ) {
         OutlinedTextField(
-            value = prompt,
-            onValueChange = { prompt = it },
+            value = uiState.prompt,
+            onValueChange = vm::onPromptChange,
             label = {
                 Text(stringResource(R.string.ask_gemini))
             },
             modifier = Modifier.fillMaxWidth()
         )
 
-        Button(
-            onClick = {
-                vm.send(prompt)
-            },
-            enabled = prompt.isNotBlank()
-        ) {
-            Text(stringResource(R.string.send))
+        when(uiState.buttonState) {
+            ButtonState.Disabled -> SendButton(enabled = false)
+            ButtonState.Send -> SendButton(enabled = true, onClick = vm::onSend)
+            ButtonState.Stop -> StopButton(vm::onStop)
         }
 
-        val reply = when(uiState) {
-            ChatUIState.Thinking -> stringResource(R.string.thinking)
-            is ChatUIState.Error -> {
-                val message = (uiState as ChatUIState.Error).message
-                stringResource(R.string.error, message)
-            }
-            ChatUIState.Nothing -> EMPTY_STRING
-            is ChatUIState.Reply -> {
-                (uiState as ChatUIState.Reply).let { value ->
-                    stringResource(R.string.tokens, value.promptTokens, value.response)
-                }
-            }
+        val reply = when (val state = uiState.responseState) {
+            ResponseState.Nothing -> EMPTY_STRING
+
+            ResponseState.Thinking -> stringResource(R.string.thinking)
+
+            is ResponseState.Error -> stringResource(R.string.error, state.message)
+
+            is ResponseState.Reply ->
+                stringResource(
+                    R.string.reply,
+                    state.promptTokens,
+                    state.response,
+                    state.timeToFirstTokenMs,
+                    state.totalResponseTime
+                )
         }
         Text(reply)
+    }
+}
+
+@Composable
+fun SendButton(
+    enabled: Boolean,
+    onClick: () -> Unit = {}
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled
+    ) {
+        Text(stringResource(R.string.send))
+    }
+}
+
+@Composable
+fun StopButton(
+    onClick: () -> Unit
+) {
+    Button(
+        onClick = onClick
+    ) {
+        Text(stringResource(R.string.stop))
     }
 }

@@ -4,5 +4,6 @@
     <string name="send">Send</string>
     <string name="thinking">Thinking</string>
     <string name="error">Error: %1$s</string>
-    <string name="tokens">(%1$d tokens) %2$s</string>
+    <string name="reply">(%1$d tokens) %2$s \nTTFT: %3$d ms · Total: %4$s s</string>
+    <string name="stop">Stop</string>
 </resources>

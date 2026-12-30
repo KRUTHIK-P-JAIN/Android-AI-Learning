@@ -75,7 +75,7 @@ ai-chat/
 - [x] LLM fundamentals
 - [x] Gemini API integration
 - [x] Tokenization and token counting
-- [ ] Streaming responses
+- [x] Streaming responses
 - [ ] Temperature, Top-K and Top-P
 - [ ] System instructions
 - [ ] Structured output
